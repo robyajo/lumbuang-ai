@@ -10,6 +10,15 @@ Catatan harian untuk portfolio ada di `releases/YYYY-MM-DD-*.json`.
 
 ## [Unreleased]
 
+### Added
+
+- Pengguna dapat masuk atau mendaftar dengan akun Google, atau membuat akun baru memakai nama, email, dan kata sandi.
+
+### Changed
+
+- Pengembangan lokal memakai API di `http://localhost:8000` dan situs di `http://localhost:3000`.
+- Alamat produksi yang disiapkan: situs `https://lumbuang.web.id` dan API `https://api.lumbuang.web.id`.
+
 ## [0.1.0] - 2027-01-01
 
 Rilis pertama Lumbuang AI Vault, sudah tayang di https://lumbuang-ai.vercel.app.

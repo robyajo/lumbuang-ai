@@ -6,8 +6,9 @@ Versi saat ini ada di `VERSION`. Riwayat perubahan ada di `CHANGELOG.md`.
 
 ```
 .
-├── api/    Hono API + migrasi Laravel-style
-└── web/    React Router vault (public, auth, admin)
+└── apps/
+    ├── api/    Hono API + migrasi Laravel-style
+    └── web/    React Router vault (public, auth, admin)
 ```
 
 ## Requirements
@@ -43,10 +44,16 @@ Password default ada di `.env.example`.
 ./dev.sh
 ```
 
-Skrip ini menjalankan migrasi database, lalu menyalakan API di `http://localhost:3000` dan web di `http://localhost:5173`.
+Skrip ini menjalankan migrasi database, lalu menyalakan API di `http://localhost:8000` dan web di `http://localhost:3000`.
+
+Domain yang disiapkan:
+
+- web: `https://lumbuang.web.id`
+- API: `https://api.lumbuang.web.id`
 
 - `/` halaman publik
 - `/auth/login` masuk
+- `/auth/register` daftar
 - `/admin` vault
 
 ## Test

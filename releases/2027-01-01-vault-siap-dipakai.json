@@ -7,8 +7,8 @@
     "en": "Lumbuang AI Vault is ready to use"
   },
   "body": {
-    "id": "Rilis 0.1.0 sudah tayang. Pengguna dapat menyimpan kunci AI dari berbagai penyedia di satu tempat, mengecek kemampuannya, lalu mengambilnya kembali setelah masuk.",
-    "en": "Release 0.1.0 is now live. People can store AI keys from many providers in one place, check what each key can do, and retrieve them later after signing in."
+    "id": "Rilis 0.1.0 sudah tayang. Pengguna dapat menyimpan kunci AI dari berbagai penyedia di satu tempat, masuk atau mendaftar dengan Google, lalu mengambil kunci kembali setelah masuk.",
+    "en": "Release 0.1.0 is now live. People can store AI keys from many providers in one place, sign in or register with Google, and retrieve keys later after signing in."
   },
   "items": [
     {
@@ -25,6 +25,11 @@
       "type": "new",
       "id": "Kelola kunci dan penyedia dari dasbor, termasuk melihat matriks kemampuan sekaligus.",
       "en": "Manage keys and providers from a dashboard, including a combined capability overview."
+    },
+    {
+      "type": "new",
+      "id": "Masuk atau daftar dengan akun Google, atau buat akun baru memakai nama, email, dan kata sandi.",
+      "en": "Sign in or register with a Google account, or create a new account with name, email, and password."
     },
     {
       "type": "security",
