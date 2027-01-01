@@ -1,11 +1,11 @@
 # lumbuang-ai
 
-Monorepo pnpm untuk web dan API.
+Vault pribadi untuk menyimpan API key AI, mengecek kemampuan provider, dan mengambil kunci lagi kemudian.
 
 ```
 .
-├── api/    Hono API + Drizzle
-└── web/    React Router
+├── api/    Hono API + migrasi Laravel-style
+└── web/    React Router vault (public, auth, admin)
 ```
 
 ## Requirements
@@ -19,24 +19,16 @@ Monorepo pnpm untuk web dan API.
 pnpm install
 ```
 
-Salin `.env.example` ke `.env`, atau tarik env Neon:
-
-```bash
-neon env pull
-```
+Salin `.env.example` ke `.env`, atau tarik env Neon. Isi juga `VAULT_ENCRYPTION_KEY`.
 
 ## Database
-
-Migrasi memakai gaya Laravel: file timestamp, `up`/`down`, tabel `migrations`, dan batch.
 
 ```bash
 pnpm db:migrate
 pnpm db:seed
-pnpm db:migrate:status
-pnpm db:migrate:rollback
 ```
 
-Seeder membuat role `admin` dan `user`, plus akun:
+Akun seed:
 
 - `admin@lumbuang.test`
 - `user@lumbuang.test`
@@ -46,22 +38,21 @@ Password default ada di `.env.example`.
 ## Develop
 
 ```bash
-pnpm dev
+pnpm dev:web
 ```
 
-- Web: `pnpm dev:web` → http://localhost:5173
-- API: `pnpm dev:api` → http://localhost:3000
+- `/` halaman publik
+- `/auth/login` masuk
+- `/admin` vault
+
+## Test
+
+```bash
+pnpm test
+```
 
 ## Build
 
 ```bash
 pnpm build
-pnpm start
-```
-
-Perintah lain dijalankan dari root dengan filter, misalnya:
-
-```bash
-pnpm --filter api build
-pnpm --filter web typecheck
 ```

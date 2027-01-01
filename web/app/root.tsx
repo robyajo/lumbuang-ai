@@ -9,18 +9,23 @@ import {
 
 import type { Route } from "./+types/root"
 import "./app.css"
+import { Toaster } from "./components/ui/sonner"
 import { TooltipProvider } from "./components/ui/tooltip"
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="id" className="dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body> <TooltipProvider>{children}</TooltipProvider> 
+      <body>
+        <TooltipProvider>
+          {children}
+          <Toaster theme="dark" />
+        </TooltipProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -33,15 +38,15 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!"
-  let details = "An unexpected error occurred."
+  let message = "Terjadi kesalahan"
+  let details = "Halaman tidak dapat ditampilkan."
   let stack: string | undefined
 
   if (isRouteErrorResponse(error)) {
     message = error.status === 404 ? "404" : "Error"
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "Halaman yang diminta tidak ditemukan."
         : error.statusText || details
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message
@@ -49,14 +54,14 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="container mx-auto p-4 pt-16">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
+    <main className="container mx-auto flex flex-col gap-3 p-4 pt-16">
+      <h1 className="text-2xl font-medium">{message}</h1>
+      <p className="text-muted-foreground">{details}</p>
+      {stack ? (
         <pre className="w-full overflow-x-auto p-4">
           <code>{stack}</code>
         </pre>
-      )}
+      ) : null}
     </main>
   )
 }

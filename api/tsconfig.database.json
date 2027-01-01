@@ -4,6 +4,6 @@
     "rootDir": ".",
     "noEmit": true
   },
-  "include": ["src/**/*", "database/**/*", "drizzle.config.ts"],
+  "include": ["src/**/*", "database/**/*", "drizzle.config.ts", "tests/**/*"],
   "exclude": ["node_modules", "dist"]
 }
