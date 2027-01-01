@@ -13,11 +13,13 @@ Catatan harian untuk portfolio ada di `releases/YYYY-MM-DD-*.json`.
 ### Added
 
 - Pengguna dapat masuk atau mendaftar dengan akun Google, atau membuat akun baru memakai nama, email, dan kata sandi.
+- Akun pengelola utama dan akun pengguna biasa sudah disiapkan sesuai peran masing-masing.
 
 ### Changed
 
 - Pengembangan lokal memakai API di `http://localhost:8000` dan situs di `http://localhost:3000`.
 - Situs produksi sudah dapat dibuka di `https://lumbuang.web.id`. Alamat API `https://api.lumbuang.web.id` masih disiapkan.
+- Tampilan beranda, masuk, daftar, dan dasbor memakai gaya gelap yang lebih hangat dan rapi.
 
 ## [0.1.0] - 2027-01-01
 

@@ -45,6 +45,16 @@
       "type": "improvement",
       "id": "Layanan sudah dapat dibuka secara publik di lumbuang.web.id.",
       "en": "The service is now publicly available at lumbuang.web.id."
+    },
+    {
+      "type": "improvement",
+      "id": "Tampilan beranda, halaman masuk, dan dasbor kini lebih rapi dan nyaman dipakai.",
+      "en": "The home, sign-in, and dashboard screens are now cleaner and easier to use."
+    },
+    {
+      "type": "security",
+      "id": "Akun pengelola utama dan akun pengguna biasa dipisahkan sesuai perannya.",
+      "en": "The main administrator account and the regular user account are now separated by role."
     }
   ]
 }

@@ -6,7 +6,10 @@ import {
   LogOutIcon,
   ScanSearchIcon,
 } from "lucide-react"
+import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
+import { BrandMark } from "~/components/site-header"
+import { roleLabel } from "~/lib/roles"
 import { cn } from "cn"
 
 const NAV = [
@@ -24,11 +27,10 @@ export function AdminShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-svh bg-background">
-      <aside className="hidden w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground md:flex md:flex-col">
-        <div className="flex flex-col gap-1 px-5 py-6">
-          <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">Lumbuang</p>
-          <h1 className="text-lg font-medium">AI Vault</h1>
+    <div className="vault-shell flex min-h-svh">
+      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex md:flex-col">
+        <div className="px-5 py-6">
+          <BrandMark />
         </div>
         <nav className="flex flex-1 flex-col gap-1 px-3">
           {NAV.map((item) => (
@@ -38,7 +40,7 @@ export function AdminShell({
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-2 rounded-lg px-3 py-2 text-sm",
+                  "flex items-center gap-2 rounded-xl px-3 py-2 text-sm",
                   isActive
                     ? "bg-sidebar-accent text-sidebar-accent-foreground"
                     : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground",
@@ -50,10 +52,15 @@ export function AdminShell({
             </NavLink>
           ))}
         </nav>
-        <div className="flex flex-col gap-3 border-t px-4 py-4">
-          <div>
-            <p className="text-sm font-medium">{user.name}</p>
-            <p className="text-xs text-muted-foreground">{user.email}</p>
+        <div className="flex flex-col gap-3 border-t border-sidebar-border px-4 py-4">
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium">{user.name}</p>
+              <Badge variant={user.role === "superadmin" ? "default" : "outline"}>
+                {roleLabel(user.role)}
+              </Badge>
+            </div>
+            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
           </div>
           <Form method="post" action="/auth/logout">
             <Button type="submit" variant="outline" className="w-full">
@@ -65,7 +72,7 @@ export function AdminShell({
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b px-4 py-3 md:hidden">
-          <p className="font-medium">AI Vault</p>
+          <BrandMark />
           <Form method="post" action="/auth/logout">
             <Button type="submit" size="sm" variant="outline">
               Keluar
@@ -89,7 +96,7 @@ export function AdminShell({
             </NavLink>
           ))}
         </div>
-        <main className="flex-1 px-4 py-6 md:px-8">{children}</main>
+        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 md:px-8">{children}</main>
       </div>
     </div>
   )

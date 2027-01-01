@@ -5,6 +5,8 @@ import { db } from "./db"
 import { hashToken } from "./crypto"
 import { hashPassword, verifyPassword } from "./password"
 import { roles, sessions, users } from "./schema"
+import { isPrivilegedRole } from "~/lib/roles"
+import { roleNameForEmail } from "./roles"
 
 const COOKIE = "lumbuang_session"
 const WEEK = 60 * 60 * 24 * 7
@@ -91,19 +93,33 @@ export async function register(name: string, email: string, password: string) {
     return { error: "Kata sandi minimal 8 karakter." }
   }
 
+  const assignedRole = await findRoleByName(roleNameForEmail(normalizedEmail))
+  if (!assignedRole) {
+    return { error: "Pendaftaran belum bisa diproses." }
+  }
+
   const existing = await findUserByEmail(normalizedEmail)
-  if (existing) {
+  if (existing?.password) {
     return { error: "Email ini sudah terdaftar. Silakan masuk." }
   }
 
-  const [userRole] = await db
-    .select({ id: roles.id, name: roles.name })
-    .from(roles)
-    .where(eq(roles.name, "user"))
-    .limit(1)
+  if (existing) {
+    await db
+      .update(users)
+      .set({
+        name: trimmedName,
+        password: await hashPassword(password),
+        roleId: assignedRole.id,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, existing.id))
 
-  if (!userRole) {
-    return { error: "Pendaftaran belum bisa diproses." }
+    return createSession({
+      id: existing.id,
+      name: trimmedName,
+      email: existing.email,
+      role: assignedRole.name,
+    })
   }
 
   const [created] = await db
@@ -112,7 +128,7 @@ export async function register(name: string, email: string, password: string) {
       name: trimmedName,
       email: normalizedEmail,
       password: await hashPassword(password),
-      roleId: userRole.id,
+      roleId: assignedRole.id,
     })
     .returning({
       id: users.id,
@@ -128,7 +144,7 @@ export async function register(name: string, email: string, password: string) {
     id: created.id,
     name: created.name,
     email: created.email,
-    role: userRole.name,
+    role: assignedRole.name,
   })
 }
 
@@ -158,7 +174,20 @@ export async function loginWithGoogle(profile: {
     .limit(1)
 
   if (byGoogle) {
+    const assignedRole = await findRoleByName(roleNameForEmail(byGoogle.email))
+    if (assignedRole && assignedRole.name !== byGoogle.role) {
+      await db
+        .update(users)
+        .set({ roleId: assignedRole.id, updatedAt: new Date() })
+        .where(eq(users.id, byGoogle.id))
+      return createSession({ ...byGoogle, role: assignedRole.name })
+    }
     return createSession(byGoogle)
+  }
+
+  const assignedRole = await findRoleByName(roleNameForEmail(email))
+  if (!assignedRole) {
+    return { error: "Pendaftaran Google belum bisa diproses." }
   }
 
   const existing = await findUserByEmail(email)
@@ -167,6 +196,7 @@ export async function loginWithGoogle(profile: {
       .update(users)
       .set({
         googleId: profile.googleId,
+        roleId: assignedRole.id,
         emailVerifiedAt: new Date(),
         updatedAt: new Date(),
       })
@@ -176,18 +206,8 @@ export async function loginWithGoogle(profile: {
       id: existing.id,
       name: existing.name,
       email: existing.email,
-      role: existing.role,
+      role: assignedRole.name,
     })
-  }
-
-  const [userRole] = await db
-    .select({ id: roles.id, name: roles.name })
-    .from(roles)
-    .where(eq(roles.name, "user"))
-    .limit(1)
-
-  if (!userRole) {
-    return { error: "Pendaftaran Google belum bisa diproses." }
   }
 
   const [created] = await db
@@ -197,7 +217,7 @@ export async function loginWithGoogle(profile: {
       email,
       password: null,
       googleId: profile.googleId,
-      roleId: userRole.id,
+      roleId: assignedRole.id,
       emailVerifiedAt: new Date(),
     })
     .returning({
@@ -214,7 +234,7 @@ export async function loginWithGoogle(profile: {
     id: created.id,
     name: created.name,
     email: created.email,
-    role: userRole.name,
+    role: assignedRole.name,
   })
 }
 
@@ -258,10 +278,20 @@ export async function requireUser(request: Request) {
 
 export async function requireAdmin(request: Request) {
   const user = await requireUser(request)
-  if (user.role !== "admin") {
+  if (!isPrivilegedRole(user.role)) {
     throw redirect("/admin")
   }
   return user
+}
+
+async function findRoleByName(name: string) {
+  const [role] = await db
+    .select({ id: roles.id, name: roles.name })
+    .from(roles)
+    .where(eq(roles.name, name))
+    .limit(1)
+
+  return role ?? null
 }
 
 function readCookie(request: Request) {

@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/com
 import { requireUser } from "~/.server/auth"
 import { listKeys } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
+import { PageHeader } from "~/components/page-header"
 import { pageMeta } from "~/lib/seo"
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -25,13 +26,13 @@ export async function loader({ request }: Route.LoaderArgs) {
 export default function KeysPage({ loaderData }: Route.ComponentProps) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-medium">Kunci API</h1>
-          <p className="text-muted-foreground">Semua kunci disimpan terenkripsi dan bisa diambil lagi.</p>
-        </div>
-        <Button nativeButton={false} render={<Link to="/admin/keys/new" />}>Tambah kunci</Button>
-      </div>
+      <PageHeader
+        title="Kunci API"
+        description="Semua kunci disimpan terenkripsi dan bisa diambil lagi."
+        action={
+          <Button nativeButton={false} render={<Link to="/admin/keys/new" />}>Tambah kunci</Button>
+        }
+      />
 
       <div className="grid gap-4">
         {loaderData.keys.length === 0 ? (

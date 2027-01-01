@@ -6,6 +6,7 @@ import { Field, FieldGroup, FieldLabel } from "~/components/ui/field"
 import { Input } from "~/components/ui/input"
 import { Separator } from "~/components/ui/separator"
 import { GoogleAuthButton } from "~/components/google-auth-button"
+import { AuthFrame } from "~/components/auth-frame"
 import { getUser, register } from "~/.server/auth"
 import { googleConfigured } from "~/.server/google-oauth"
 import { pageMeta } from "~/lib/seo"
@@ -49,7 +50,7 @@ export default function RegisterPage({ actionData, loaderData }: Route.Component
   const pending = navigation.state !== "idle"
 
   return (
-    <div className="flex min-h-svh items-center justify-center px-4">
+    <AuthFrame>
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Buat akun vault</CardTitle>
@@ -96,6 +97,6 @@ export default function RegisterPage({ actionData, loaderData }: Route.Component
           </Form>
         </CardContent>
       </Card>
-    </div>
+    </AuthFrame>
   )
 }

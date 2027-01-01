@@ -1,16 +1,40 @@
-import { Separator } from "~/components/ui/separator"
-import { SidebarTrigger } from "~/components/ui/sidebar"
+import { Link } from "react-router"
+import { Button } from "~/components/ui/button"
 
-export function SiteHeader() {
+export function BrandMark() {
   return (
-    <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
-      <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
-        <SidebarTrigger className="-ml-1" />
-        <Separator
-          orientation="vertical"
-          className="mx-2 h-4 data-vertical:self-auto"
-        />
-        <h1 className="text-base font-medium">Documents</h1>
+    <Link to="/" className="flex flex-col gap-0.5">
+      <span className="text-[0.68rem] tracking-[0.28em] text-muted-foreground uppercase">
+        Lumbuang
+      </span>
+      <span className="text-base font-medium tracking-tight">AI Vault</span>
+    </Link>
+  )
+}
+
+export function SiteHeader({
+  authenticated = false,
+}: {
+  authenticated?: boolean
+}) {
+  return (
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
+      <BrandMark />
+      <div className="flex items-center gap-2">
+        {authenticated ? (
+          <Button nativeButton={false} render={<Link to="/admin" />}>
+            Buka vault
+          </Button>
+        ) : (
+          <>
+            <Button variant="ghost" nativeButton={false} render={<Link to="/auth/login" />}>
+              Masuk
+            </Button>
+            <Button nativeButton={false} render={<Link to="/auth/register" />}>
+              Daftar
+            </Button>
+          </>
+        )}
       </div>
     </header>
   )

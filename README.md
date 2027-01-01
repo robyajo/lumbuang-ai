@@ -2,7 +2,7 @@
 
 Vault pribadi untuk menyimpan API key AI, mengecek kemampuan provider, dan mengambil kunci lagi kemudian.
 
-Versi saat ini ada di `VERSION`. Riwayat perubahan ada di `CHANGELOG.md`.
+Versi saat ini ada di `VERSION`. Riwayat perubahan ada di `CHANGELOG.md`. Arah tampilan ada di `DESIGN.md`.
 
 ```
 .

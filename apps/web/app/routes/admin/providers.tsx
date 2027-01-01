@@ -8,6 +8,7 @@ import { NativeSelect } from "~/components/ui/native-select"
 import { requireUser } from "~/.server/auth"
 import { createCustomProvider, listProviders } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
+import { PageHeader } from "~/components/page-header"
 import { pageMeta } from "~/lib/seo"
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -45,10 +46,10 @@ export async function action({ request }: Route.ActionArgs) {
 export default function ProvidersPage({ loaderData, actionData }: Route.ComponentProps) {
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-medium">Provider</h1>
-        <p className="text-muted-foreground">Katalog bawaan dan API kustom yang Anda tambahkan.</p>
-      </div>
+      <PageHeader
+        title="Provider"
+        description="Katalog bawaan dan API kustom yang Anda tambahkan."
+      />
 
       <Card>
         <CardHeader>

@@ -5,7 +5,7 @@ const seeder: Seeder = {
   async run(db) {
     await db
       .insert(roles)
-      .values([{ name: "admin" }, { name: "user" }])
+      .values([{ name: "superadmin" }, { name: "admin" }, { name: "user" }])
       .onConflictDoNothing({ target: roles.name })
   },
 }

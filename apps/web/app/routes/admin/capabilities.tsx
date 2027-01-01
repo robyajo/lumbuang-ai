@@ -4,6 +4,7 @@ import { requireUser } from "~/.server/auth"
 import { listKeys, listProviders } from "~/.server/vault"
 import { CAPABILITY_KEYS } from "~/lib/capabilities"
 import { Badge } from "~/components/ui/badge"
+import { PageHeader } from "~/components/page-header"
 import { pageMeta } from "~/lib/seo"
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -25,12 +26,10 @@ export async function loader({ request }: Route.LoaderArgs) {
 export default function CapabilitiesPage({ loaderData }: Route.ComponentProps) {
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-medium">Matriks kemampuan</h1>
-        <p className="text-muted-foreground">
-          Lihat provider mana yang mendukung tools, vision, voice, dan kemampuan lain.
-        </p>
-      </div>
+      <PageHeader
+        title="Matriks kemampuan"
+        description="Lihat provider mana yang mendukung tools, vision, voice, dan kemampuan lain."
+      />
 
       <Card>
         <CardHeader>
