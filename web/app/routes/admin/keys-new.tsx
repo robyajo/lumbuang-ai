@@ -8,9 +8,16 @@ import { NativeSelect } from "~/components/ui/native-select"
 import { Textarea } from "~/components/ui/textarea"
 import { requireUser } from "~/.server/auth"
 import { createKey, listProviders } from "~/.server/vault"
+import { pageMeta } from "~/lib/seo"
 
-export function meta({}: Route.MetaArgs) {
-  return [{ title: "Tambah kunci · Lumbuang AI Vault" }]
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: "Tambah kunci",
+    description: "Simpan API key baru atau kunci dari provider kustom.",
+    path: "/admin/keys/new",
+    matches,
+    index: false,
+  })
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

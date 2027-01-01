@@ -5,9 +5,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/com
 import { requireUser } from "~/.server/auth"
 import { listKeys, vaultStats } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
+import { pageMeta } from "~/lib/seo"
 
-export function meta({}: Route.MetaArgs) {
-  return [{ title: "Ringkasan · Lumbuang AI Vault" }]
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: "Ringkasan",
+    description: "Pantau kunci API, provider, dan hasil pengecekan kemampuan.",
+    path: "/admin",
+    matches,
+    index: false,
+  })
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

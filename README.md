@@ -38,8 +38,10 @@ Password default ada di `.env.example`.
 ## Develop
 
 ```bash
-pnpm dev:web
+./dev.sh
 ```
+
+Skrip ini menjalankan migrasi database, lalu menyalakan API di `http://localhost:3000` dan web di `http://localhost:5173`.
 
 - `/` halaman publik
 - `/auth/login` masuk

@@ -5,12 +5,15 @@ import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card"
 import { listProviders } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
+import { pageMeta, SITE_DESCRIPTION, SITE_NAME } from "~/lib/seo"
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Lumbuang AI Vault" },
-    { name: "description", content: "Simpan, cek, dan ambil kembali API key AI dari satu tempat." },
-  ]
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    path: "/",
+    matches,
+  })
 }
 
 export async function loader() {

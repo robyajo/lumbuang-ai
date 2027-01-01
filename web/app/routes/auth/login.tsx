@@ -5,9 +5,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/com
 import { Field, FieldGroup, FieldLabel } from "~/components/ui/field"
 import { Input } from "~/components/ui/input"
 import { getUser, login } from "~/.server/auth"
+import { pageMeta } from "~/lib/seo"
 
-export function meta({}: Route.MetaArgs) {
-  return [{ title: "Masuk · Lumbuang AI Vault" }]
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: "Masuk",
+    description: "Masuk ke Lumbuang AI Vault untuk menyimpan dan mengambil API key.",
+    path: "/auth/login",
+    matches,
+    index: false,
+  })
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

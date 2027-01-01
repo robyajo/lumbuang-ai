@@ -8,9 +8,16 @@ import { NativeSelect } from "~/components/ui/native-select"
 import { requireUser } from "~/.server/auth"
 import { createCustomProvider, listProviders } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
+import { pageMeta } from "~/lib/seo"
 
-export function meta({}: Route.MetaArgs) {
-  return [{ title: "Provider · Lumbuang AI Vault" }]
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: "Provider",
+    description: "Katalog provider AI dan API kustom yang tersimpan di vault.",
+    path: "/admin/providers",
+    matches,
+    index: false,
+  })
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

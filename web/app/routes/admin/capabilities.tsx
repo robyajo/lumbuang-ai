@@ -4,9 +4,16 @@ import { requireUser } from "~/.server/auth"
 import { listKeys, listProviders } from "~/.server/vault"
 import { CAPABILITY_KEYS } from "~/lib/capabilities"
 import { Badge } from "~/components/ui/badge"
+import { pageMeta } from "~/lib/seo"
 
-export function meta({}: Route.MetaArgs) {
-  return [{ title: "Kemampuan · Lumbuang AI Vault" }]
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: "Kemampuan",
+    description: "Matriks dukungan tools, vision, voice, dan kemampuan AI lain per provider.",
+    path: "/admin/capabilities",
+    matches,
+    index: false,
+  })
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

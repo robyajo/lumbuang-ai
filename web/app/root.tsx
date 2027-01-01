@@ -11,6 +11,28 @@ import type { Route } from "./+types/root"
 import "./app.css"
 import { Toaster } from "./components/ui/sonner"
 import { TooltipProvider } from "./components/ui/tooltip"
+import { pageMeta, SITE_DESCRIPTION, SITE_NAME } from "./lib/seo"
+
+export async function loader({ request }: Route.LoaderArgs) {
+  return { origin: new URL(request.url).origin }
+}
+
+export function meta({ matches }: Route.MetaArgs) {
+  return pageMeta({
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    path: "/",
+    matches,
+  })
+}
+
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico", sizes: "any" },
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  { rel: "manifest", href: "/site.webmanifest" },
+]
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +40,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0a0a0a" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="apple-mobile-web-app-title" content="Lumbuang" />
         <Meta />
         <Links />
       </head>
