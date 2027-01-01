@@ -35,3 +35,4 @@ lerna-debug.log*
 coverage/
 .neon
 .vercel
+.agents/skills/activity-sync/.ACTIVITY_PROJECT_KEYS

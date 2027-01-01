@@ -1,0 +1,19 @@
+---
+description: Wajib catat changelog, versi, rilis harian, dan kirim kegiatan portfolio setiap selesai kerja atau rilis
+alwaysApply: true
+---
+
+# Setelah kerja dan saat rilis
+
+Ikuti `AGENTS.md` dan skill `.agents/skills/activity-sync/SKILL.md`.
+
+Setiap selesai perubahan yang dirasakan pengguna:
+
+1. Perbarui `CHANGELOG.md` bagian `[Unreleased]`.
+2. Tulis atau gabungkan `releases/YYYY-MM-DD-*.json` (1 berkas per hari, dwibahasa).
+3. Kirim berkas rilis itu ke portfolio, lalu verifikasi tidak dobel.
+4. Jangan tampilkan atau commit kunci `.ACTIVITY_PROJECT_KEYS`.
+
+Saat rilis: naikkan `VERSION`, pindahkan `[Unreleased]` ke versi baru di `CHANGELOG.md`, kirim kegiatan rilis, lalu verifikasi.
+
+Jangan menandai tugas selesai sebelum keempat langkah kerja harian itu beres, kecuali perubahan hanya internal dan tidak terlihat pengguna.
