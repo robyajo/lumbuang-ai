@@ -46,10 +46,10 @@ Password default ada di `.env.example`.
 
 Skrip ini menjalankan migrasi database, lalu menyalakan API di `http://localhost:8000` dan web di `http://localhost:3000`.
 
-Domain yang disiapkan:
+Domain produksi:
 
 - web: `https://lumbuang.web.id`
-- API: `https://api.lumbuang.web.id`
+- API: `https://api.lumbuang.web.id` (masih menunggu DNS)
 
 - `/` halaman publik
 - `/auth/login` masuk

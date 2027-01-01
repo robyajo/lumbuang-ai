@@ -17,7 +17,7 @@ Catatan harian untuk portfolio ada di `releases/YYYY-MM-DD-*.json`.
 ### Changed
 
 - Pengembangan lokal memakai API di `http://localhost:8000` dan situs di `http://localhost:3000`.
-- Alamat produksi yang disiapkan: situs `https://lumbuang.web.id` dan API `https://api.lumbuang.web.id`.
+- Situs produksi sudah dapat dibuka di `https://lumbuang.web.id`. Alamat API `https://api.lumbuang.web.id` masih disiapkan.
 
 ## [0.1.0] - 2027-01-01
 

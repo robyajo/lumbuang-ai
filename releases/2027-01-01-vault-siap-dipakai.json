@@ -7,8 +7,8 @@
     "en": "Lumbuang AI Vault is ready to use"
   },
   "body": {
-    "id": "Rilis 0.1.0 sudah tayang. Pengguna dapat menyimpan kunci AI dari berbagai penyedia di satu tempat, masuk atau mendaftar dengan Google, lalu mengambil kunci kembali setelah masuk.",
-    "en": "Release 0.1.0 is now live. People can store AI keys from many providers in one place, sign in or register with Google, and retrieve keys later after signing in."
+    "id": "Rilis 0.1.0 sudah tayang. Pengguna dapat menyimpan kunci AI dari berbagai penyedia di satu tempat, masuk atau mendaftar dengan Google, lalu mengambil kunci kembali setelah masuk. Situs sudah dapat dibuka di lumbuang.web.id.",
+    "en": "Release 0.1.0 is now live. People can store AI keys from many providers in one place, sign in or register with Google, and retrieve keys later after signing in. The site is now available at lumbuang.web.id."
   },
   "items": [
     {
@@ -43,8 +43,8 @@
     },
     {
       "type": "improvement",
-      "id": "Layanan sudah dapat dibuka secara publik di lumbuang-ai.vercel.app.",
-      "en": "The service is now publicly available at lumbuang-ai.vercel.app."
+      "id": "Layanan sudah dapat dibuka secara publik di lumbuang.web.id.",
+      "en": "The service is now publicly available at lumbuang.web.id."
     }
   ]
 }
