@@ -12,7 +12,7 @@ Catatan harian untuk portfolio ada di `releases/YYYY-MM-DD-*.json`.
 
 ## [0.1.0] - 2027-01-01
 
-Rilis pertama Lumbuang AI Vault.
+Rilis pertama Lumbuang AI Vault, sudah tayang di https://lumbuang-ai.vercel.app.
 
 ### Added
 

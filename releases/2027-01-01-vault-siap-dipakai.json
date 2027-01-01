@@ -1,14 +1,14 @@
 {
   "date": "2027-01-01",
-  "type": "feature",
+  "type": "deploy",
   "status": "published",
   "title": {
     "id": "Lumbuang AI Vault kini siap dipakai",
     "en": "Lumbuang AI Vault is ready to use"
   },
   "body": {
-    "id": "Pengguna dapat menyimpan kunci AI dari berbagai penyedia di satu tempat, mengecek kemampuannya, lalu mengambilnya kembali setelah masuk.",
-    "en": "People can store AI keys from many providers in one place, check what each key can do, and retrieve them later after signing in."
+    "id": "Rilis 0.1.0 sudah tayang. Pengguna dapat menyimpan kunci AI dari berbagai penyedia di satu tempat, mengecek kemampuannya, lalu mengambilnya kembali setelah masuk.",
+    "en": "Release 0.1.0 is now live. People can store AI keys from many providers in one place, check what each key can do, and retrieve them later after signing in."
   },
   "items": [
     {
@@ -35,6 +35,11 @@
       "type": "improvement",
       "id": "Situs lebih mudah dikenali saat dibuka atau dibagikan, berkat ikon, pratinjau tautan, dan judul halaman yang jelas.",
       "en": "The site is easier to recognize when opened or shared, thanks to a site icon, link preview, and clear page titles."
+    },
+    {
+      "type": "improvement",
+      "id": "Layanan sudah dapat dibuka secara publik di lumbuang-ai.vercel.app.",
+      "en": "The service is now publicly available at lumbuang-ai.vercel.app."
     }
   ]
 }
