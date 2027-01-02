@@ -153,4 +153,14 @@ export const PROVIDER_CATALOG: ProviderCatalogItem[] = [
     modelsPath: "/models",
     capabilities: { chat: true, tools: true, vision: true, voice: true, embeddings: true, image: true, reasoning: true, json: true },
   },
+  {
+    slug: "river",
+    name: "River AI",
+    website: "https://console.river.ai",
+    docsUrl: "https://docs.river.ai",
+    authStyle: "bearer",
+    defaultBaseUrl: "https://api.river.ai/v1",
+    modelsPath: "/models",
+    capabilities: { chat: true, tools: true, vision: true, voice: false, embeddings: false, image: false, reasoning: true, json: true },
+  },
 ]

@@ -14,12 +14,19 @@ Catatan harian untuk portfolio ada di `releases/YYYY-MM-DD-*.json`.
 
 - Pengguna dapat masuk atau mendaftar dengan akun Google, atau membuat akun baru memakai nama, email, dan kata sandi.
 - Akun pengelola utama dan akun pengguna biasa sudah disiapkan sesuai peran masing-masing.
+- Saat menambah kunci baru, pengguna dapat memilih "Provider kustom baru" dan mengisi nama, alamat, serta cara autentikasinya langsung di formulir yang sama.
+- River AI tersedia sebagai penyedia bawaan, jadi kuncinya dapat disimpan tanpa mengisi alamat secara manual.
+- Setiap kunci dapat diuji lewat halaman "Uji coba chat": pilih kunci dan model, kirim pesan, lalu lihat jawabannya muncul bertahap. Jika gagal, alasannya dijelaskan, misalnya saldo habis atau kunci ditolak. Percakapan tidak disimpan.
 
 ### Changed
 
 - Pengembangan lokal memakai API di `http://localhost:8000` dan situs di `http://localhost:3000`.
 - Situs produksi sudah dapat dibuka di `https://lumbuang.web.id`. Alamat API `https://api.lumbuang.web.id` masih disiapkan.
 - Tampilan beranda, masuk, daftar, dan dasbor memakai gaya gelap yang lebih hangat dan rapi.
+
+### Security
+
+- Beranda publik hanya menampilkan penyedia bawaan. Nama dan alamat penyedia kustom tidak lagi terlihat oleh pengunjung.
 
 ## [0.1.0] - 2027-01-01
 

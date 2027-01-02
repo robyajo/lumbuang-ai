@@ -70,9 +70,14 @@ export default function KeyDetailPage({ loaderData }: Route.ComponentProps) {
             {key.providerName} · ••••{key.keyHint}
           </p>
         </div>
-        <Button variant="outline" nativeButton={false} render={<Link to="/admin/keys" />}>
-          Kembali
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" nativeButton={false} render={<Link to="/admin/keys" />}>
+            Kembali
+          </Button>
+          <Button variant="outline" nativeButton={false} render={<Link to={`/admin/chat/${key.id}`} />}>
+            Uji coba chat
+          </Button>
+        </div>
       </div>
 
       <Card>

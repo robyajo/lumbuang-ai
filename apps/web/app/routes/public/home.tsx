@@ -3,7 +3,7 @@ import { KeyRoundIcon, ScanSearchIcon, ShieldCheckIcon } from "lucide-react"
 import type { Route } from "./+types/home"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card"
-import { listProviders } from "~/.server/vault"
+import { listCatalogProviders } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
 import { SiteHeader } from "~/components/site-header"
 import { pageMeta, SITE_DESCRIPTION, SITE_NAME } from "~/lib/seo"
@@ -19,7 +19,7 @@ export function meta({ matches }: Route.MetaArgs) {
 
 export async function loader() {
   try {
-    const providers = await listProviders()
+    const providers = await listCatalogProviders()
     return { providers }
   } catch {
     return { providers: [] }

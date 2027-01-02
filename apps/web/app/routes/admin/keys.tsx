@@ -53,9 +53,14 @@ export default function KeysPage({ loaderData }: Route.ComponentProps) {
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <CapabilityBadges capabilities={key.detectedCapabilities} />
-                <Button variant="outline" nativeButton={false} render={<Link to={`/admin/keys/${key.id}`} />}>
-                  Buka detail
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button variant="outline" nativeButton={false} render={<Link to={`/admin/chat/${key.id}`} />}>
+                    Uji coba chat
+                  </Button>
+                  <Button variant="outline" nativeButton={false} render={<Link to={`/admin/keys/${key.id}`} />}>
+                    Buka detail
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))

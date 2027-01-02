@@ -1,12 +1,19 @@
+import { randomBytes } from "node:crypto"
 import { and, desc, eq } from "drizzle-orm"
 import { db } from "./db"
 import { decryptSecret, encryptSecret, hintFor } from "./crypto"
 import { probeProvider } from "./probe"
 import { apiKeys, providers } from "./schema"
 import type { AuthUser } from "./auth"
+import { slugifyProvider, type CustomProviderInput } from "../lib/custom-provider"
 
 export async function listProviders() {
   return db.select().from(providers).orderBy(providers.name)
+}
+
+/** Hanya katalog bawaan; provider kustom bisa memuat alamat internal pengguna. */
+export async function listCatalogProviders() {
+  return db.select().from(providers).where(eq(providers.isCustom, false)).orderBy(providers.name)
 }
 
 export async function listKeys(user: AuthUser) {
@@ -25,6 +32,7 @@ export async function listKeys(user: AuthUser) {
       createdAt: apiKeys.createdAt,
       providerName: providers.name,
       providerSlug: providers.slug,
+      defaultBaseUrl: providers.defaultBaseUrl,
       catalogCapabilities: providers.capabilities,
     })
     .from(apiKeys)
@@ -72,15 +80,21 @@ export async function getKey(user: AuthUser, id: number) {
   return row ?? null
 }
 
-export async function createKey(input: {
+type NewKeyInput = {
   user: AuthUser
-  providerId: number
   name: string
   secret: string
   baseUrl?: string
   notes?: string
-}) {
-  const [created] = await db
+}
+
+type Executor = Pick<typeof db, "insert">
+
+export async function createKey(
+  input: NewKeyInput & { providerId: number },
+  executor: Executor = db,
+) {
+  const [created] = await executor
     .insert(apiKeys)
     .values({
       userId: input.user.id,
@@ -94,6 +108,41 @@ export async function createKey(input: {
     .returning({ id: apiKeys.id })
 
   return created
+}
+
+/** Simpan provider kustom dan kuncinya sekaligus; gagal salah satu, batal keduanya. */
+export async function createKeyWithCustomProvider(
+  input: NewKeyInput & { provider: CustomProviderInput },
+) {
+  const { provider, ...key } = input
+
+  return db.transaction(async (tx) => {
+    const baseSlug = slugifyProvider(provider.name)
+    const insertProvider = (slug: string) =>
+      tx
+        .insert(providers)
+        .values({
+          name: provider.name,
+          slug,
+          defaultBaseUrl: provider.baseUrl,
+          modelsPath: provider.modelsPath,
+          authStyle: provider.authStyle,
+          isCustom: true,
+          capabilities: {},
+        })
+        .onConflictDoNothing({ target: providers.slug })
+        .returning({ id: providers.id })
+
+    let [created] = await insertProvider(baseSlug)
+    if (!created) {
+      ;[created] = await insertProvider(`${baseSlug}-${randomBytes(4).toString("hex")}`)
+    }
+    if (!created) {
+      throw new Error("Provider kustom gagal disimpan")
+    }
+
+    return createKey({ ...key, providerId: created.id }, tx)
+  })
 }
 
 export async function deleteKey(user: AuthUser, id: number) {

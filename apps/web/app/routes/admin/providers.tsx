@@ -9,6 +9,7 @@ import { requireUser } from "~/.server/auth"
 import { createCustomProvider, listProviders } from "~/.server/vault"
 import { CapabilityBadges } from "~/components/capability-badges"
 import { PageHeader } from "~/components/page-header"
+import { AUTH_STYLES } from "~/lib/custom-provider"
 import { pageMeta } from "~/lib/seo"
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -78,10 +79,11 @@ export default function ProvidersPage({ loaderData, actionData }: Route.Componen
               <Field>
                 <FieldLabel htmlFor="authStyle">Cara autentikasi</FieldLabel>
                 <NativeSelect id="authStyle" name="authStyle" className="w-full">
-                  <option value="bearer">Bearer token</option>
-                  <option value="x-api-key">Header x-api-key</option>
-                  <option value="anthropic">Anthropic</option>
-                  <option value="google">Google query key</option>
+                  {AUTH_STYLES.map((style) => (
+                    <option key={style.value} value={style.value}>
+                      {style.label}
+                    </option>
+                  ))}
                 </NativeSelect>
               </Field>
             </FieldGroup>

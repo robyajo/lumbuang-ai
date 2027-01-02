@@ -73,4 +73,5 @@ Transisi singkat pada hover dan fokus. Tidak ada animasi masuk yang menunda baca
 | Masuk / Daftar | Cepat, satu tugas, Google di atas formulir email |
 | Ringkasan | Empat angka, lalu kunci terbaru |
 | Daftar kunci | Satu kartu per kunci, petunjuk tersamar |
+| Uji coba chat | Pilih kunci dan model di atas, percakapan di tengah, kolom pesan di bawah |
 | Provider dan kemampuan | Katalog yang mudah dipindai |

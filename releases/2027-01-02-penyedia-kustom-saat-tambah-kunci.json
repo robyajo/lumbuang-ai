@@ -1,0 +1,35 @@
+{
+  "date": "2027-01-02",
+  "type": "feature",
+  "status": "published",
+  "title": {
+    "id": "Tambah penyedia kustom langsung saat menyimpan kunci",
+    "en": "Add a custom provider while saving a key"
+  },
+  "body": {
+    "id": "Pengguna kini dapat menambahkan penyedia yang belum ada di daftar tanpa meninggalkan formulir kunci baru. Informasi penyedia kustom juga tidak lagi tampil di beranda publik.",
+    "en": "People can now add a provider that is not on the list without leaving the new key form. Custom provider details also no longer appear on the public home page."
+  },
+  "items": [
+    {
+      "type": "new",
+      "id": "Setiap kunci dapat diuji lewat percakapan langsung. Pilih kunci dan model, kirim pesan, lalu lihat jawabannya muncul bertahap. Jika gagal, alasannya dijelaskan, misalnya saldo habis atau kunci ditolak. Percakapan tidak disimpan.",
+      "en": "Every key can be tried in a live conversation. Choose a key and a model, send a message, and watch the answer appear as it is written. If it fails, the reason is explained, such as an empty balance or a rejected key. Conversations are not saved."
+    },
+    {
+      "type": "new",
+      "id": "Pilih penyedia kustom baru saat menambah kunci, lalu isi nama, alamat, dan cara masuknya. Penyedia dan kunci tersimpan sekaligus.",
+      "en": "Choose a new custom provider when adding a key, then fill in its name, address, and sign-in method. The provider and key are saved together."
+    },
+    {
+      "type": "new",
+      "id": "River AI kini ada di daftar penyedia bawaan, sehingga kuncinya dapat disimpan tanpa mengisi alamat secara manual.",
+      "en": "River AI is now on the built-in provider list, so its key can be saved without entering the address manually."
+    },
+    {
+      "type": "security",
+      "id": "Beranda publik hanya menampilkan penyedia bawaan, sehingga nama dan alamat penyedia kustom tidak terlihat oleh pengunjung.",
+      "en": "The public home page only shows built-in providers, so the names and addresses of custom providers are not visible to visitors."
+    }
+  ]
+}

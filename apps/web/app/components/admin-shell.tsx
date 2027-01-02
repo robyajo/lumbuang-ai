@@ -4,6 +4,7 @@ import {
   LayoutDashboardIcon,
   LayersIcon,
   LogOutIcon,
+  MessagesSquareIcon,
   ScanSearchIcon,
 } from "lucide-react"
 import { Badge } from "~/components/ui/badge"
@@ -15,6 +16,7 @@ import { cn } from "cn"
 const NAV = [
   { to: "/admin", label: "Ringkasan", icon: LayoutDashboardIcon, end: true },
   { to: "/admin/keys", label: "Kunci API", icon: KeyRoundIcon },
+  { to: "/admin/chat", label: "Uji coba chat", icon: MessagesSquareIcon },
   { to: "/admin/providers", label: "Provider", icon: LayersIcon },
   { to: "/admin/capabilities", label: "Kemampuan", icon: ScanSearchIcon },
 ]
